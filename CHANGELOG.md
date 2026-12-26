@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `docs/MANUAL.md` and `docs/FN-SHORTCUTS.md`: complete Ajazz AK820 Pro
+  user manual (specs, status LEDs, knob/TFT menu, wireless pairing,
+  charging/sleep, debounce table) and `Fn` shortcut reference.
 - `probe` subcommand: send safe read-only CMDs and print response
   shapes. `--cmd HEX` runs a single opcode against the whitelist
   (0x05 / 0x10 / 0x12 / 0x14 / 0x15 / 0x16 / 0x26 / 0xE0);
@@ -100,6 +103,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Migrated agent instructions and Stop hook from Claude Code (`CLAUDE.md`,
+  `.claude/`) to Antigravity (`AGENTS.md`, `.agents/hooks.json`,
+  `.agents/hooks/check_changelog.py`); trimmed redundant/stale instructions
+  and added `.cadence/` to `.gitignore`.
 - Named command opcodes are now exported as module-level constants
   instead of bare hex literals. `commands.py` gains `CMD_READ_ID`,
   `CMD_READ_LIGHTING`, `CMD_SET_LIGHTING`, `CMD_SET_SLEEP`,

@@ -1,0 +1,11 @@
+{
+  "check-changelog": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/check_changelog.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

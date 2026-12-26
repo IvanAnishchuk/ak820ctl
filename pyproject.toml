@@ -116,6 +116,9 @@ select = [
     "S603",    # subprocess args are list literals, not user input
     "S607",    # partial paths are fine for well-known tools (uv, python)
 ]
+".agents/hooks/*" = [
+    "S603",    # subprocess args are fixed git invocations, not user input
+]
 
 [tool.ruff.lint.pylint]
 max-args = 8
