@@ -1,0 +1,28 @@
+{
+  "base": "#000000",
+  "groups": {
+    "unbound": "#261204",
+    "movement": "#ffaa00",
+    "interact": "#ffaa70",
+    "weapon_boot": "#a4c4e8",
+    "weapon_ballistic": "#f06814",
+    "weapon_explosives": "#ff1c00",
+    "weapon_shrinker": "#c818ff",
+    "weapon_devastator": "#ff5400",
+    "weapon_tripbomb": "#ff0418",
+    "weapon_freezer": "#00e8ff",
+    "weapon_cycle": "#80380c",
+    "medkit": "#ff0c20",
+    "steroids": "#38ff08",
+    "holoduke": "#2088ff",
+    "jetpack": "#ff4800",
+    "quick_kick": "#ff2400",
+    "nightvision": "#00ff38",
+    "inventory": "#c48058",
+    "map_follow": "#14c8e0",
+    "jukebox": "#ff1488",
+    "quicksave": "#00e064",
+    "quickload": "#ff0c28",
+    "esc": "#880808"
+  }
+}

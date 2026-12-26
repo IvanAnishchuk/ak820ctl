@@ -203,10 +203,404 @@ def draw_smiley(expr: str, face: str, feature: str, bg: str) -> Image.Image:
     return img
 
 
+def _draw_rr_glyph(d: ImageDraw.ImageDraw, x: int, y: int, color: str, width: int = 4) -> None:
+    """Draw a bold geometric 'R' glyph in a 22x30 box starting at (x, y)."""
+    d.line((x, y, x, y + 30), fill=color, width=width)
+    d.line((x, y + 2, x + 14, y + 2), fill=color, width=width)
+    d.line((x, y + 16, x + 14, y + 16), fill=color, width=width)
+    d.arc((x + 6, y, x + 22, y + 18), 270, 90, fill=color, width=width)
+    d.line((x + 10, y + 16, x + 21, y + 30), fill=color, width=width)
+
+
+def _render_rr_dusk() -> Image.Image:
+    """Hickston Dusk & UFO: sunset rust sky, barn/silo silhouette, alien tractor beam."""
+    img = Image.new("RGB", (SIZE, SIZE), "#140c24")
+    d = ImageDraw.Draw(img)
+
+    # Dusk sky gradient from deep indigo-violet through burnt rust to amber horizon
+    horizon = 98
+    mid = 0.5
+    for y in range(horizon):
+        t = y / horizon
+        if t < mid:
+            u = t / mid
+            r = int(20 + (82 - 20) * u)
+            g = int(12 + (24 - 12) * u)
+            b = int(38 + (16 - 38) * u)
+        else:
+            u = (t - mid) / (1.0 - mid)
+            r = int(82 + (216 - 82) * u)
+            g = int(24 + (92 - 24) * u)
+            b = int(16 + (12 - 16) * u)
+        d.line((0, y, SIZE - 1, y), fill=(r, g, b))
+
+    # Stars in upper dusk sky
+    for sx, sy in ((14, 12), (28, 22), (104, 10), (116, 26), (92, 18), (18, 36)):
+        d.rectangle((sx, sy, sx + 1, sy + 1), fill="#ffe8c0")
+
+    # Alien green tractor beam cone descending from the hovering saucer
+    d.polygon([(54, 40), (74, 40), (96, 108), (32, 108)], fill="#164210")
+    d.polygon([(58, 40), (70, 40), (86, 108), (42, 108)], fill="#248414")
+    d.polygon([(62, 40), (66, 40), (74, 108), (54, 108)], fill="#39ff14")
+    for by in (54, 70, 86):
+        w = int(8 + (by - 40) * 0.36)
+        d.arc((64 - w, by - 4, 64 + w, by + 6), 0, 180, fill="#aaff88", width=2)
+
+    # Classic B-movie flying saucer
+    d.pieslice(((48, 16), (80, 40)), 180, 360, fill="#64ffda", outline="#b8fff0")
+    d.ellipse((32, 28, 96, 44), fill="#788898", outline="#c8d8e8")
+    d.arc((34, 30, 94, 44), 0, 180, fill="#384452", width=3)
+    for lx, col in (
+        (40, "#39ff14"),
+        (52, "#ffff00"),
+        (64, "#39ff14"),
+        (76, "#ffff00"),
+        (88, "#39ff14"),
+    ):
+        d.ellipse((lx - 2, 34, lx + 2, 38), fill=col)
+
+    # Dark ground, barn + silo silhouette on left, fence on right
+    d.rectangle((0, horizon, SIZE - 1, SIZE - 1), fill="#120804")
+    # Silo
+    d.rectangle((4, 64, 16, horizon + 4), fill="#1a0a04")
+    d.pieslice(((4, 58), (16, 70)), 180, 360, fill="#1a0a04")
+    # Barn
+    d.polygon([(14, 78), (28, 66), (42, 78), (42, horizon + 4), (14, horizon + 4)], fill="#200b04")
+    d.rectangle((25, 76, 31, 82), fill="#ffa000")
+    # Fence posts & rails on right
+    for fx in (94, 106, 118):
+        d.rectangle((fx, 86, fx + 3, horizon + 2), fill="#1c0a04")
+    d.line((92, 90, 124, 90), fill="#1c0a04", width=2)
+    d.line((92, 95, 124, 95), fill="#1c0a04", width=2)
+
+    return img
+
+
+def _render_rr_neon() -> Image.Image:
+    """Route 66 Motel Neon: midnight sky, glowing neon shield with RR & tiny UFO."""
+    img = Image.new("RGB", (SIZE, SIZE), "#090c1c")
+    d = ImageDraw.Draw(img)
+
+    # Subtle stars + dark desert horizon
+    for sx, sy in ((12, 14), (24, 28), (108, 42), (118, 22), (16, 62), (114, 74)):
+        d.point((sx, sy), fill="#6078a8")
+    d.polygon(
+        [(0, 108), (18, 96), (34, 104), (96, 104), (110, 94), (127, 102), (127, 127), (0, 127)],
+        fill="#121428",
+    )
+
+    # Outer hot-pink neon highway shield frame
+    shield = [
+        (30, 22),
+        (98, 22),
+        (106, 34),
+        (100, 50),
+        (106, 72),
+        (96, 98),
+        (64, 114),
+        (32, 98),
+        (22, 72),
+        (28, 50),
+        (22, 34),
+    ]
+    d.polygon(shield, fill="#0e122a", outline="#6e0e40")
+    d.line([*shield, shield[0]], fill="#ff2e97", width=3)
+
+    # Inner turquoise neon divider + border accent
+    d.line((30, 42, 98, 42), fill="#26c6da", width=3)
+    d.line((34, 32, 94, 32), fill="#64ffda", width=2)
+
+    # Bold tungsten-amber 'RR' neon lettering inside the shield
+    _draw_rr_glyph(d, 37, 54, "#c85800", width=6)
+    _draw_rr_glyph(d, 37, 54, "#ffb830", width=3)
+    _draw_rr_glyph(d, 69, 54, "#c85800", width=6)
+    _draw_rr_glyph(d, 69, 54, "#ffb830", width=3)
+
+    # Tiny toxic alien-green UFO zipping past the top-right corner
+    d.pieslice(((96, 6), (112, 16)), 180, 360, fill="#64ffda")
+    d.ellipse((88, 11, 120, 19), fill="#39ff14")
+    d.line((92, 15, 116, 15), fill="#090c1c", width=1)
+
+    return img
+
+
+def _render_rr_tactical() -> Image.Image:
+    """Dark-Room Tactical: pure black, dim radar reticle, low-glare UFO & RR mark."""
+    img = Image.new("RGB", (SIZE, SIZE), "#000000")
+    d = ImageDraw.Draw(img)
+
+    # Dim green radar rings and crosshair
+    cx, cy = 64, 44
+    for r in (16, 28, 38):
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline="#0c3408", width=1)
+    d.line((cx - 42, cy, cx - 10, cy), fill="#12480c", width=1)
+    d.line((cx + 10, cy, cx + 42, cy), fill="#12480c", width=1)
+    d.line((cx, cy - 42, cx, cy - 10), fill="#12480c", width=1)
+    d.line((cx, cy + 10, cx, cy + 42), fill="#12480c", width=1)
+
+    # Low-glare UFO blip in reticle center
+    d.pieslice(((cx - 12, cy - 12), (cx + 12, cy + 4)), 180, 360, fill="#206858")
+    d.ellipse((cx - 24, cy - 4, cx + 24, cy + 8), fill="#186010", outline="#2ea818")
+    for lx in (cx - 14, cx, cx + 14):
+        d.ellipse((lx - 2, cy, lx + 2, cy + 4), fill="#38c818")
+
+    # Subtle low-glare amber 'RR' badge and denim/rust tactical pips at bottom
+    _draw_rr_glyph(d, 38, 92, "#783c08", width=3)
+    _draw_rr_glyph(d, 68, 92, "#783c08", width=3)
+    d.rectangle((16, 104, 24, 110), fill="#1e4090")
+    d.rectangle((104, 104, 112, 110), fill="#681c08")
+
+    return img
+
+
+def _draw_trefoil(
+    d: ImageDraw.ImageDraw,
+    cx: int,
+    cy: int,
+    radius: int,
+    fg: str,
+    bg: str,
+) -> None:
+    """Draw a classic 3-blade radioactive trefoil centered at (cx, cy)."""
+    outer = ((cx - radius, cy - radius), (cx + radius, cy + radius))
+    for start, end in ((180, 240), (300, 360), (60, 120)):
+        d.pieslice(outer, start, end, fill=fg)
+    gap = max(6, radius // 3)
+    dot = max(3, radius // 5)
+    d.ellipse((cx - gap, cy - gap, cx + gap, cy + gap), fill=bg)
+    d.ellipse((cx - dot, cy - dot, cx + dot, cy + dot), fill=fg)
+
+
+def _draw_blood_drop(
+    d: ImageDraw.ImageDraw,
+    cx: int,
+    top_y: int,
+    width: int,
+    height: int,
+    fill: str,
+    glint: str | None = None,
+) -> None:
+    """Draw a pointed blood drop centered horizontally at cx."""
+    r = width // 2
+    bulge_y = top_y + height - r
+    d.ellipse((cx - r, bulge_y - r, cx + r, bulge_y + r), fill=fill)
+    d.polygon([(cx, top_y), (cx - r + 1, bulge_y - 2), (cx + r - 1, bulge_y - 2)], fill=fill)
+    if glint is not None:
+        d.arc(
+            (cx - r + 4, bulge_y - r + 4, cx + r - 4, bulge_y + r - 4),
+            120,
+            185,
+            fill=glint,
+            width=3,
+        )
+
+
+def _draw_d_glyph(d: ImageDraw.ImageDraw, x: int, y: int, color: str, width: int = 3) -> None:
+    """Draw a geometric 'D' glyph in a 20x26 box starting at (x, y)."""
+    d.line((x, y, x, y + 26), fill=color, width=width)
+    d.line((x, y + 1, x + 10, y + 1), fill=color, width=width)
+    d.line((x, y + 25, x + 10, y + 25), fill=color, width=width)
+    d.arc((x + 2, y, x + 20, y + 26), 270, 90, fill=color, width=width)
+
+
+def _draw_n_glyph(d: ImageDraw.ImageDraw, x: int, y: int, color: str, width: int = 3) -> None:
+    """Draw a geometric 'N' glyph in a 20x26 box starting at (x, y)."""
+    d.line((x, y, x, y + 26), fill=color, width=width)
+    d.line((x, y + 2, x + 18, y + 24), fill=color, width=width)
+    d.line((x + 18, y, x + 18, y + 26), fill=color, width=width)
+
+
+def _render_duke_hollywood() -> Image.Image:
+    """L.A. Meltdown: fiery skyline dusk + bold nuclear hazard trefoil emblem."""
+    img = Image.new("RGB", (SIZE, SIZE), "#180806")
+    d = ImageDraw.Draw(img)
+
+    # Fiery LA meltdown sky gradient
+    horizon = 102
+    mid = 0.55
+    for y in range(horizon):
+        t = y / horizon
+        if t < mid:
+            u = t / mid
+            r = int(28 + (140 - 28) * u)
+            g = int(8 + (24 - 8) * u)
+            b = int(10 + (6 - 10) * u)
+        else:
+            u = (t - mid) / (1.0 - mid)
+            r = int(140 + (235 - 140) * u)
+            g = int(24 + (116 - 24) * u)
+            b = int(6 + (8 - 6) * u)
+        d.line((0, y, SIZE - 1, y), fill=(r, g, b))
+
+    # LA skyline silhouette along the bottom
+    d.rectangle((0, horizon, SIZE - 1, SIZE - 1), fill="#120806")
+    for x0, top, x1 in (
+        (2, 82, 16),
+        (18, 70, 32),
+        (34, 88, 46),
+        (82, 84, 94),
+        (96, 68, 112),
+        (114, 78, 126),
+    ):
+        d.rectangle((x0, top, x1, horizon + 4), fill="#140806")
+
+    # Iconic radioactive trefoil medallion
+    cx, cy = 64, 54
+    d.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), fill="#181008", outline="#ffd000", width=4)
+    _draw_trefoil(d, cx, cy, 34, "#ffd000", "#181008")
+
+    return img
+
+
+def _render_duke_strip() -> Image.Image:
+    """Hollywood Neon Strip: midnight purple, neon shades, mini hazard badge."""
+    img = Image.new("RGB", (SIZE, SIZE), "#140424")
+    d = ImageDraw.Draw(img)
+
+    # Synthwave horizon grid glow
+    for y, col in ((96, "#3a0a48"), (102, "#781068"), (108, "#ff1494"), (114, "#00e8ff")):
+        d.line((0, y, SIZE - 1, y), fill=col, width=2)
+    for sx, sy in ((14, 14), (32, 10), (104, 16), (116, 26), (18, 80), (110, 82)):
+        d.rectangle((sx, sy, sx + 1, sy + 1), fill="#b898ff")
+
+    # Duke's wraparound shades with hot-pink / cyan Sunset Strip reflections
+    d.rectangle((14, 30, 114, 36), fill="#ffb800")
+    d.rounded_rectangle((16, 32, 60, 62), radius=8, fill="#080c1c", outline="#ffb800", width=3)
+    d.rounded_rectangle((68, 32, 112, 62), radius=8, fill="#080c1c", outline="#ffb800", width=3)
+    d.line((24, 54, 42, 38), fill="#00f4ff", width=3)
+    d.line((36, 56, 52, 42), fill="#ff1494", width=2)
+    d.line((76, 54, 94, 38), fill="#00f4ff", width=3)
+    d.line((88, 56, 104, 42), fill="#ff1494", width=2)
+
+    # Glowing nuclear trefoil badge below the shades
+    d.ellipse((46, 68, 82, 104), fill="#140424", outline="#ff1494", width=2)
+    _draw_trefoil(d, 64, 86, 15, "#ffd000", "#140424")
+
+    return img
+
+
+def _render_duke_tactical() -> Image.Image:
+    """Lunar Apocalypse Tactical: pure black, dim hazard trefoil & DN mark."""
+    img = Image.new("RGB", (SIZE, SIZE), "#000000")
+    d = ImageDraw.Draw(img)
+
+    cx, cy = 64, 46
+    d.ellipse((cx - 38, cy - 38, cx + 38, cy + 38), outline="#3a2400", width=2)
+    _draw_trefoil(d, cx, cy, 30, "#885400", "#000000")
+
+    _draw_d_glyph(d, 40, 94, "#885400", width=3)
+    _draw_n_glyph(d, 68, 94, "#885400", width=3)
+    d.rectangle((16, 104, 24, 110), fill="#005c6c")
+    d.rectangle((104, 104, 112, 110), fill="#740814")
+
+    return img
+
+
+def _render_blood_crypt() -> Image.Image:
+    """Crypt & Candlelight: dark burgundy vignette, pitchfork + crimson blood drop."""
+    img = Image.new("RGB", (SIZE, SIZE), "#160305")
+    d = ImageDraw.Draw(img)
+
+    # Subtle warm candlelight halo behind the emblem
+    for r, col in ((56, "#240608"), (44, "#360a0a"), (32, "#4c120c")):
+        d.ellipse((64 - r, 60 - r, 64 + r, 60 + r), fill=col)
+
+    # Steel pitchfork centered vertically
+    d.line((64, 18, 64, 118), fill="#8ea4bc", width=4)
+    d.line((44, 52, 84, 52), fill="#a8bed6", width=4)
+    for px in (44, 64, 84):
+        d.line((px, 20, px, 52), fill="#c4d8ec", width=4)
+        d.polygon([(px, 12), (px - 3, 22), (px + 3, 22)], fill="#e0eefc")
+
+    # Vivid crimson blood drop overlaying the lower crosspiece
+    _draw_blood_drop(d, 64, 54, 44, 58, fill="#dc0818", glint="#ff5868")
+
+    return img
+
+
+def _render_blood_moon() -> Image.Image:
+    """Blood Moon Cathedral: midnight sky, huge crimson moon, gothic spire & mist."""
+    img = Image.new("RGB", (SIZE, SIZE), "#080a20")
+    d = ImageDraw.Draw(img)
+
+    # Cold night stars
+    for sx, sy in ((14, 16), (26, 28), (104, 14), (116, 30), (12, 54), (114, 58)):
+        d.point((sx, sy), fill="#6878a8")
+
+    # Huge glowing crimson Blood Moon
+    cx, cy = 64, 46
+    d.ellipse((cx - 36, cy - 36, cx + 36, cy + 36), fill="#780614")
+    d.ellipse((cx - 32, cy - 32, cx + 32, cy + 32), fill="#c80c1c")
+    d.ellipse((cx - 26, cy - 26, cx + 22, cy + 22), fill="#e81828")
+    d.ellipse((cx - 14, cy - 16, cx - 2, cy - 4), fill="#a80818")
+    d.ellipse((cx + 6, cy + 4, cx + 18, cy + 16), fill="#9c0816")
+
+    # Ghostly graveyard ectoplasm mist along the horizon
+    d.rectangle((0, 92, SIZE - 1, 102), fill="#0a282c")
+    d.line((0, 96, SIZE - 1, 96), fill="#125858", width=2)
+
+    # Dark gothic cathedral spire & tombstone silhouettes
+    d.rectangle((0, 100, SIZE - 1, SIZE - 1), fill="#090710")
+    # Central cathedral spire & cross
+    d.polygon([(52, 104), (64, 58), (76, 104)], fill="#0c0814")
+    d.line((64, 46, 64, 62), fill="#0c0814", width=3)
+    d.line((58, 52, 70, 52), fill="#0c0814", width=3)
+    # Side tombstones
+    d.rounded_rectangle((14, 86, 30, 106), radius=6, fill="#0e0a16")
+    d.rounded_rectangle((98, 88, 114, 106), radius=6, fill="#0e0a16")
+    d.line((38, 86, 38, 104), fill="#0e0a16", width=3)
+    d.line((33, 91, 43, 91), fill="#0e0a16", width=3)
+
+    return img
+
+
+def _render_blood_tactical() -> Image.Image:
+    """Cabal Tactical: pure black, dim crimson reticle, blood drop & occult pips."""
+    img = Image.new("RGB", (SIZE, SIZE), "#000000")
+    d = ImageDraw.Draw(img)
+
+    cx, cy = 64, 52
+    d.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), outline="#38060a", width=2)
+    d.line((cx - 48, cy, cx - 24, cy), fill="#4a080e", width=1)
+    d.line((cx + 24, cy, cx + 48, cy), fill="#4a080e", width=1)
+    d.line((cx, cy - 48, cx, cy - 28), fill="#4a080e", width=1)
+    d.line((cx, cy + 28, cx, cy + 48), fill="#4a080e", width=1)
+
+    _draw_blood_drop(d, cx, 24, 34, 48, fill="#880812", glint="#c81828")
+
+    # Subtle steel pitchfork triad + occult Tesla-cyan / Life-Leech-violet status pips
+    d.line((48, 108, 80, 108), fill="#586878", width=2)
+    for px in (48, 64, 80):
+        d.line((px, 98, px, 108), fill="#586878", width=2)
+    d.line((64, 108, 64, 120), fill="#586878", width=2)
+    d.rectangle((16, 104, 24, 110), fill="#005060")
+    d.rectangle((104, 104, 112, 110), fill="#4c0c68")
+
+    return img
+
+
+CUSTOM_SCENES: dict[str, Callable[[], Image.Image]] = {
+    "game-redneck-rampage-dusk": _render_rr_dusk,
+    "game-redneck-rampage-neon": _render_rr_neon,
+    "game-redneck-rampage-tactical": _render_rr_tactical,
+    "game-duke3d-hollywood": _render_duke_hollywood,
+    "game-duke3d-strip": _render_duke_strip,
+    "game-duke3d-tactical": _render_duke_tactical,
+    "game-blood-crypt": _render_blood_crypt,
+    "game-blood-moon": _render_blood_moon,
+    "game-blood-tactical": _render_blood_tactical,
+}
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, (face, feature, bg, expr) in THEMES.items():
         img = draw_smiley(expr, face, feature, bg)
+        path = OUT_DIR / f"{name}.png"
+        img.save(path)
+        print(f"  {path}")  # noqa: T201
+    for name, renderer in CUSTOM_SCENES.items():
+        img = renderer()
         path = OUT_DIR / f"{name}.png"
         img.save(path)
         print(f"  {path}")  # noqa: T201

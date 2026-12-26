@@ -1,0 +1,27 @@
+{
+  "base": "#000000",
+  "groups": {
+    "unbound": "#080c24",
+    "movement": "#2874ff",
+    "interact": "#ff9852",
+    "weapon_melee": "#a8dcff",
+    "weapon_firearms": "#ff7a14",
+    "weapon_explosives": "#ff2008",
+    "weapon_ripper": "#ff4c00",
+    "weapon_alien": "#28ff08",
+    "weapon_heavy": "#d80018",
+    "weapon_cycle": "#803c10",
+    "whiskey": "#ff6000",
+    "moonshine": "#00f0d8",
+    "beer": "#ff9000",
+    "cowpie": "#c43818",
+    "pee": "#ffb800",
+    "yeehaa": "#ff1088",
+    "inventory": "#c87c4c",
+    "map_follow": "#00e0d4",
+    "jukebox": "#ff1088",
+    "quicksave": "#00e676",
+    "quickload": "#ff0a30",
+    "esc": "#7a0814"
+  }
+}

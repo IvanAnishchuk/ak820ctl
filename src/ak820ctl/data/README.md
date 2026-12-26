@@ -8,17 +8,20 @@ This directory holds the canonical data for the per-key theme system:
   Slots without a physical key use placeholder names `idx_0`, `idx_14`, ...,
   `idx_143` so they remain addressable from theme `overrides`. Not user-
   overridable at runtime.
-- `layouts/` — JSON files that group key names into named groups. Two ship:
+- `layouts/` — JSON files that group key names into named groups:
   - `layouts/simple.json` — 8 groups (letters / f_keys / digits / punctuation /
     wrappers / modifiers / space / nav). Used by `groups-*-theme.json` sources.
   - `layouts/perrow.json` — 16 groups with per-row letter/wrapper/punctuation
     variants (e.g. `letters_qwerty`, `letters_asdf`, `letters_zxcv`). Used by
     `rows-*-theme.json` sources.
+  - `layouts/game-<slug>.json` — per-game functional keybind zones plus an
+    `unbound` catch-all group so all 81 physical keys are partitioned cleanly.
+    Used by `game-<slug>-*-theme.json` sources (e.g. `game-redneck-rampage.json`).
 - `themes/` — **theme source files** in the high-level format described below.
-  Filenames follow the pattern `{zoning}-{name}-theme.json` where zoning is
-  either `groups` (simple layout, unified letter color) or `rows` (perrow
-  layout, per-row letter shades). The `-theme` suffix distinguishes source
-  files from the compiled per-key outputs.
+  Filenames follow `{zoning}-{name}-theme.json` where zoning is `groups`
+  (simple layout), `rows` (perrow layout), or `game-<slug>` (matching
+  `layouts/game-<slug>.json`). The `-theme` suffix distinguishes source files
+  from the compiled per-key outputs.
 
 Compiled outputs (consumed by `ak820ctl perkey --load`) drop the `-theme`
 suffix and live in `examples/perkey/` — e.g. the source
@@ -98,6 +101,15 @@ Source files in `themes/`:
 | `rows-pastel-ocean-theme.json` | perrow | Ocean palette with warm complementary accents. |
 | `rows-pastel-forest-theme.json` | perrow | Sage green letter rows + warm earthy accents. |
 | `rows-stealth-theme.json` | perrow | Dim warm-brown variations across rows — very low light. |
+| `game-redneck-rampage-dusk-theme.json` | game-redneck-rampage | Hickston Dusk & UFO: dim burnt-rust base, denim WASD, brass/TNT weapons, toxic alien green `8`. |
+| `game-redneck-rampage-neon-theme.json` | game-redneck-rampage | Route 66 Motel Neon: midnight-blue base, tungsten amber, motel turquoise (`Tab`/`F`/`R`), hot pink (`F4`/`N`). |
+| `game-redneck-rampage-tactical-theme.json` | game-redneck-rampage | Dark-Room Tactical: unbound keys off (`#000000`), active Redneck Rampage clusters at ~40% brightness. |
+| `game-duke3d-hollywood-theme.json` | game-duke3d | L.A. Meltdown: dim burnt-asphalt base, nuclear hazard-gold WASD, ballistic/explosive weapons, alien purple `7` (Shrinker), sub-zero cyan `0` (Freezethrower). |
+| `game-duke3d-strip-theme.json` | game-duke3d | Hollywood Neon Strip: midnight velvet-purple base, hazard-gold WASD, hot-pink & cyan Sunset Strip accents. |
+| `game-duke3d-tactical-theme.json` | game-duke3d | Lunar Apocalypse Tactical: unbound keys off (`#000000`), active Duke3D clusters at ~40% brightness. |
+| `game-blood-crypt-theme.json` | game-blood | Crypt & Candlelight: dim dried-blood base, arterial crimson WASD, candlelight `E`, electric Tesla cyan `8`, soul-violet `9` (Life Leech), cursed crimson `0` (Voodoo). |
+| `game-blood-moon-theme.json` | game-blood | Blood Moon Cathedral: midnight graveyard indigo base, crimson WASD, ghostly ectoplasm teal & occult violet accents. |
+| `game-blood-tactical-theme.json` | game-blood | Cabal Tactical: unbound keys off (`#000000`), active Blood clusters at ~40% brightness. |
 
 Pre-compiled outputs of each of these live in `examples/perkey/` (same names
 without the `-theme` suffix) for direct `perkey --load` use without re-running
