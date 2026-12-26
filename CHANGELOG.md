@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `docs/MANUAL.md` and `docs/FN-SHORTCUTS.md`: complete Ajazz AK820 Pro
+  user manual (specs, status LEDs, knob/TFT menu, wireless pairing,
+  charging/sleep, debounce table) and `Fn` shortcut reference.
 - `probe` subcommand: send safe read-only CMDs and print response
   shapes. `--cmd HEX` runs a single opcode against the whitelist
   (0x05 / 0x10 / 0x12 / 0x14 / 0x15 / 0x16 / 0x26 / 0xE0);
@@ -100,6 +103,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Migrated agent instructions and Stop hook from Claude Code (`CLAUDE.md`,
+  `.claude/`) to Antigravity (`AGENTS.md`, `.agents/hooks.json`,
+  `.agents/hooks/check_changelog.py`); trimmed redundant/stale instructions
+  and added `.cadence/` to `.gitignore`.
 - Upgraded dependencies via `uv lock --upgrade` (including Pillow 12.2.0 → 13.0.0
   resolving 67 CVEs, ruff 0.17.8, ty 1.5.0, mypy 2.5.0, typer 0.29.5,
   pydantic 2.14.4, hidapi 0.16.0) and bumped `uv-pre-commit` to 0.12.16.
