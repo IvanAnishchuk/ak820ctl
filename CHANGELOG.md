@@ -103,6 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Bumped pre-commit hooks `uv-pre-commit` to `0.14.0` and
+  `conventional-pre-commit` to `v4.5.0`.
 - Migrated agent instructions and Stop hook from Claude Code (`CLAUDE.md`,
   `.claude/`) to Antigravity (`AGENTS.md`, `.agents/hooks.json`,
   `.agents/hooks/check_changelog.py`); trimmed redundant/stale instructions
