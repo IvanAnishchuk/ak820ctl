@@ -1,0 +1,133 @@
+{
+  "movement": [
+    "w",
+    "a",
+    "s",
+    "d",
+    "space",
+    "lctrl",
+    "lshift"
+  ],
+  "interact": [
+    "e"
+  ],
+  "weapon_pitchfork": [
+    "digit_1"
+  ],
+  "weapon_flare": [
+    "digit_2"
+  ],
+  "weapon_firearms": [
+    "digit_3",
+    "digit_4"
+  ],
+  "weapon_napalm": [
+    "digit_5"
+  ],
+  "weapon_tnt": [
+    "digit_6"
+  ],
+  "weapon_spray": [
+    "digit_7"
+  ],
+  "weapon_tesla": [
+    "digit_8"
+  ],
+  "weapon_lifeleech": [
+    "digit_9"
+  ],
+  "weapon_voodoo": [
+    "digit_0"
+  ],
+  "weapon_cycle": [
+    "x",
+    "semicolon",
+    "apostrophe"
+  ],
+  "doctors_bag": [
+    "m"
+  ],
+  "reflective": [
+    "r"
+  ],
+  "crystal_ball": [
+    "h"
+  ],
+  "boots": [
+    "j"
+  ],
+  "quick_action": [
+    "q"
+  ],
+  "beast_vision": [
+    "n"
+  ],
+  "inventory": [
+    "lbracket",
+    "rbracket",
+    "enter"
+  ],
+  "map_follow": [
+    "tab",
+    "f"
+  ],
+  "jukebox": [
+    "f4"
+  ],
+  "quicksave": [
+    "f6"
+  ],
+  "quickload": [
+    "f9"
+  ],
+  "esc": [
+    "esc"
+  ],
+  "unbound": [
+    "f1",
+    "f2",
+    "f3",
+    "f5",
+    "f7",
+    "f8",
+    "f10",
+    "f11",
+    "f12",
+    "grave",
+    "minus",
+    "equal",
+    "t",
+    "y",
+    "u",
+    "i",
+    "o",
+    "p",
+    "caps",
+    "g",
+    "k",
+    "l",
+    "backslash",
+    "z",
+    "c",
+    "v",
+    "b",
+    "comma",
+    "dot",
+    "slash",
+    "rshift",
+    "win",
+    "lalt",
+    "ralt",
+    "fn",
+    "rctrl",
+    "left",
+    "down",
+    "up",
+    "right",
+    "backspace",
+    "home",
+    "pgup",
+    "delete",
+    "pgdn"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "base": "#000000",
+  "groups": {
+    "unbound": "#260406",
+    "movement": "#ff0810",
+    "interact": "#ff9c58",
+    "weapon_pitchfork": "#a8bfd8",
+    "weapon_flare": "#ff4808",
+    "weapon_firearms": "#e86c14",
+    "weapon_napalm": "#ff3000",
+    "weapon_tnt": "#ff1000",
+    "weapon_spray": "#ff7800",
+    "weapon_tesla": "#00d8ff",
+    "weapon_lifeleech": "#b818ff",
+    "weapon_voodoo": "#e80054",
+    "weapon_cycle": "#78340c",
+    "doctors_bag": "#ff1858",
+    "reflective": "#78e4ff",
+    "crystal_ball": "#b030ff",
+    "boots": "#ff8400",
+    "quick_action": "#ffb400",
+    "beast_vision": "#30ff10",
+    "inventory": "#c0784c",
+    "map_follow": "#14c8b8",
+    "jukebox": "#e81088",
+    "quicksave": "#00e060",
+    "quickload": "#ff0820",
+    "esc": "#700608"
+  }
+}

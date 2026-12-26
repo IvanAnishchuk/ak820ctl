@@ -190,8 +190,33 @@ def test_compile_overrides_reach_unnamed_idx_slots() -> None:
 
 
 def _theme_layout(theme_name: str) -> str:
-    """Theme name prefix determines layout: 'rows-...' → perrow, else simple."""
-    return "perrow" if theme_name.startswith("rows-") else "simple"
+    """Resolve the bundled layout stem for a shipped theme name.
+
+    - ``rows-...`` → ``perrow``
+    - ``<layout>-...`` when ``layouts/<layout>.json`` exists (longest match,
+      e.g. ``game-redneck-rampage-dusk`` → ``game-redneck-rampage``)
+    - otherwise → ``simple``
+    """
+    if theme_name.startswith("rows-"):
+        return "perrow"
+    layout_stems = sorted((p.stem for p in LAYOUTS_DIR.glob("*.json")), key=len, reverse=True)
+    for stem in layout_stems:
+        if theme_name.startswith(f"{stem}-"):
+            return stem
+    return "simple"
+
+
+BUNDLED_LAYOUTS = sorted(LAYOUTS_DIR.glob("*.json"))
+PHYSICAL_KEYS = {k for k in Key if not k.value.startswith("idx_")}
+
+
+@pytest.mark.parametrize("layout_path", BUNDLED_LAYOUTS, ids=[p.stem for p in BUNDLED_LAYOUTS])
+def test_bundled_layout_partitions_physical_keys(layout_path: Path) -> None:
+    """Every bundled layout covers all 81 physical keys exactly once."""
+    layout = load_layout(layout_path)
+    flat = [k for keys in layout.values() for k in keys]
+    assert len(flat) == len(set(flat)), f"duplicate keys in {layout_path.name}"
+    assert set(flat) == PHYSICAL_KEYS, f"key mismatch in {layout_path.name}"
 
 
 SHIPPED_THEMES = sorted(p.stem.removesuffix("-theme") for p in THEMES_DIR.glob("*-theme.json"))
