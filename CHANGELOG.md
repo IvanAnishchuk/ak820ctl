@@ -107,6 +107,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `.claude/`) to Antigravity (`AGENTS.md`, `.agents/hooks.json`,
   `.agents/hooks/check_changelog.py`); trimmed redundant/stale instructions
   and added `.cadence/` to `.gitignore`.
+- Upgraded dependencies via `uv lock --upgrade` (including Pillow 12.2.0 → 13.0.0
+  resolving 67 CVEs, ruff 0.17.8, ty 1.5.0, mypy 2.5.0, typer 0.29.5,
+  pydantic 2.14.4, hidapi 0.16.0) and bumped `uv-pre-commit` to 0.12.16.
+  Dropped stale `PYSEC-2026-89` (`markdown`) from `.pip-audit-ignore` and
+  added `CVE-2026-137940` (Pillow `ImageMath` DoS, fixed in upcoming 13.1.0,
+  unused here).
 - Named command opcodes are now exported as module-level constants
   instead of bare hex literals. `commands.py` gains `CMD_READ_ID`,
   `CMD_READ_LIGHTING`, `CMD_SET_LIGHTING`, `CMD_SET_SLEEP`,
